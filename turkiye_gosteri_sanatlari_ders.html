@@ -1,0 +1,1574 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Türkiye'de Siyaset & Gösteri Sanatları — Hafıza Rehberi</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Mono:wght@300;500&family=Crimson+Pro:ital,wght@0,400;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1210;
+    --paper: #f5f0e8;
+    --aged: #e8dfc8;
+    --red: #c0392b;
+    --gold: #b8860b;
+    --teal: #1a6b6b;
+    --muted: #7a6e62;
+    --accent-warm: #d4845a;
+    --accent-cool: #4a7fa5;
+    --highlight: #f0d060;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Crimson Pro', Georgia, serif;
+    font-size: 17px;
+    line-height: 1.7;
+  }
+
+  /* Noise texture overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 100;
+    opacity: 0.4;
+  }
+
+  /* HEADER */
+  header {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 60px 40px 50px;
+    position: relative;
+    overflow: hidden;
+  }
+  header::after {
+    content: '🎭';
+    position: absolute;
+    right: 60px;
+    top: 30px;
+    font-size: 100px;
+    opacity: 0.08;
+  }
+  header .eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 5vw, 52px);
+    font-weight: 700;
+    line-height: 1.15;
+    max-width: 700px;
+  }
+  header h1 em {
+    color: var(--accent-warm);
+    font-style: italic;
+  }
+  header .subtitle {
+    margin-top: 16px;
+    color: #b0a898;
+    font-size: 15px;
+    font-style: italic;
+  }
+  .exam-banner {
+    display: inline-block;
+    background: var(--red);
+    color: white;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    padding: 6px 14px;
+    margin-top: 24px;
+    border-radius: 2px;
+  }
+
+  /* NAV */
+  nav {
+    background: var(--aged);
+    border-bottom: 2px solid var(--ink);
+    padding: 0 40px;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+  nav::-webkit-scrollbar { display: none; }
+  nav a {
+    display: block;
+    padding: 14px 20px;
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-decoration: none;
+    color: var(--muted);
+    white-space: nowrap;
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s;
+  }
+  nav a:hover { color: var(--ink); border-bottom-color: var(--red); }
+
+  /* MAIN LAYOUT */
+  main { max-width: 1100px; margin: 0 auto; padding: 0 30px 80px; }
+
+  /* DECADE SECTION */
+  .decade {
+    margin-top: 70px;
+    scroll-margin-top: 60px;
+  }
+  .decade-header {
+    display: flex;
+    align-items: baseline;
+    gap: 20px;
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 12px;
+    margin-bottom: 32px;
+  }
+  .decade-label {
+    font-family: 'Playfair Display', serif;
+    font-size: 56px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1;
+  }
+  .decade-context {
+    font-style: italic;
+    color: var(--muted);
+    font-size: 15px;
+    max-width: 500px;
+  }
+
+  /* PERSON CARD */
+  .people-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+  }
+  .person-card {
+    background: white;
+    border: 1.5px solid var(--aged);
+    border-radius: 4px;
+    padding: 22px 24px;
+    position: relative;
+    transition: box-shadow 0.2s, transform 0.2s;
+    cursor: default;
+  }
+  .person-card:hover {
+    box-shadow: 4px 4px 0 var(--ink);
+    transform: translate(-2px, -2px);
+  }
+  .person-card .role-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 6px;
+  }
+  .person-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 2px;
+  }
+  .person-card .dates {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+  .person-card .fact {
+    font-size: 14.5px;
+    line-height: 1.6;
+    color: #3a3028;
+    margin-bottom: 10px;
+  }
+  .memory-box {
+    background: var(--highlight);
+    border-radius: 3px;
+    padding: 8px 12px;
+    font-size: 13px;
+    font-style: italic;
+    margin-top: 10px;
+    border-left: 3px solid var(--gold);
+  }
+  .memory-box::before {
+    content: '🧠 ';
+  }
+  .person-card.foreign { border-left: 4px solid var(--accent-cool); }
+  .person-card.turkish { border-left: 4px solid var(--red); }
+  .person-card.banned { border-left: 4px solid #888; background: #fafaf8; }
+
+  /* EVENT / WORK CARDS */
+  .events-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 16px;
+    margin-bottom: 30px;
+  }
+  .event-card {
+    border: 1.5px solid var(--aged);
+    border-radius: 4px;
+    padding: 18px 20px;
+    background: var(--paper);
+    transition: box-shadow 0.2s;
+  }
+  .event-card:hover { box-shadow: 3px 3px 0 var(--muted); }
+  .event-card .year-badge {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    background: var(--ink);
+    color: var(--paper);
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 2px;
+    margin-bottom: 8px;
+  }
+  .event-card h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    margin-bottom: 6px;
+  }
+  .event-card p {
+    font-size: 14px;
+    color: #4a4038;
+    line-height: 1.55;
+  }
+  .event-card .memory-box { margin-top: 8px; }
+  .event-card.censored { background: #f8f0ef; border-color: #d4a0a0; }
+  .event-card.milestone { background: #eff8f0; border-color: #80c080; }
+  .event-card.political { background: #eff0f8; border-color: #9090c8; }
+
+  /* KAVUK CHAIN */
+  .kavuk-chain {
+    background: var(--ink);
+    color: var(--paper);
+    border-radius: 6px;
+    padding: 30px 32px;
+    margin: 30px 0;
+  }
+  .kavuk-chain h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: var(--gold);
+    margin-bottom: 20px;
+    font-style: italic;
+  }
+  .chain {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .chain-person {
+    text-align: center;
+  }
+  .chain-name {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: var(--gold);
+    display: block;
+  }
+  .chain-dates {
+    font-size: 11px;
+    color: #888;
+    display: block;
+  }
+  .chain-arrow {
+    font-size: 22px;
+    color: var(--accent-warm);
+    margin: 0 4px;
+    padding-bottom: 14px;
+  }
+  .chain-year {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: #aaa;
+    display: block;
+    text-align: center;
+    margin-top: 2px;
+  }
+
+  /* CONCEPT PILLS */
+  .concepts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 20px 0;
+  }
+  .concept-pill {
+    background: var(--aged);
+    border: 1.5px solid var(--muted);
+    border-radius: 20px;
+    padding: 5px 14px;
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: var(--ink);
+  }
+  .concept-pill.key { background: var(--ink); color: var(--gold); border-color: var(--gold); }
+
+  /* MNEMONIC SECTION */
+  .mnemonic-section {
+    background: var(--teal);
+    color: white;
+    border-radius: 6px;
+    padding: 28px 32px;
+    margin: 30px 0;
+  }
+  .mnemonic-section h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-style: italic;
+    margin-bottom: 16px;
+    color: #a0e8e8;
+  }
+  .mnemonic-item {
+    margin-bottom: 12px;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+  .mnemonic-item strong {
+    color: var(--highlight);
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+  }
+
+  /* TIMELINE ROW */
+  .timeline-row {
+    border-left: 3px solid var(--red);
+    padding-left: 24px;
+    margin: 20px 0;
+    position: relative;
+  }
+  .timeline-row::before {
+    content: '';
+    width: 10px;
+    height: 10px;
+    background: var(--red);
+    border-radius: 50%;
+    position: absolute;
+    left: -6.5px;
+    top: 8px;
+  }
+
+  /* QUIZ PROMPT */
+  .quiz-prompt {
+    background: var(--aged);
+    border: 2px dashed var(--muted);
+    border-radius: 4px;
+    padding: 20px 24px;
+    margin: 24px 0;
+    font-style: italic;
+    font-size: 15px;
+    color: var(--muted);
+  }
+  .quiz-prompt::before { content: '✍️  Sınav sorusu olabilir: '; color: var(--red); font-style: normal; font-weight: bold; }
+
+  /* SECTION DIVIDER */
+  .section-note {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--muted);
+    margin: 24px 0 12px;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--ink);
+    color: #888;
+    text-align: center;
+    padding: 30px;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 1px;
+    margin-top: 80px;
+  }
+
+  @media (max-width: 600px) {
+    header { padding: 40px 20px; }
+    nav { padding: 0 10px; }
+    main { padding: 0 16px 60px; }
+    .decade-label { font-size: 38px; }
+    .people-grid, .events-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">Sabancı Üniversitesi · 18 & 20 Mayıs 2026 · Deniz Başar</div>
+  <h1>Türkiye'de Siyaset ve <em>Gösteri Sanatları</em> Tarihinin Kesişimi</h1>
+  <p class="subtitle">Hafıza teknikleriyle desteklenmiş, sınava yönelik kapsamlı ders notları</p>
+  <span class="exam-banner">⚠ BU HAFTA SINAV KAPSAMINDA — 35 PUAN</span>
+</header>
+
+<nav>
+  <a href="#giris">Giriş</a>
+  <a href="#1910">1910lar</a>
+  <a href="#1920">1920ler</a>
+  <a href="#1930">1930lar</a>
+  <a href="#1940">1940lar</a>
+  <a href="#1950">1950ler</a>
+  <a href="#1960">1960lar</a>
+  <a href="#1970">1970ler</a>
+  <a href="#1980">1980ler</a>
+  <a href="#1990">1990lar</a>
+  <a href="#2000">2000ler</a>
+  <a href="#2010">2010lar</a>
+  <a href="#2020">2020ler</a>
+  <a href="#kavuk">Kavuk Zinciri</a>
+  <a href="#kavramlar">Kavramlar</a>
+</nav>
+
+<main>
+
+<!-- GİRİŞ -->
+<section class="decade" id="giris">
+  <div class="decade-header">
+    <div class="decade-label" style="font-size:36px;">Nasıl Çalışmalı?</div>
+  </div>
+  <div class="mnemonic-section">
+    <h3>Üç Mercekten Bak</h3>
+    <div class="mnemonic-item"><strong>SİYASİ MERCEKİ:</strong> Darbe → tiyatro ilişkisi. Her darbe sonrası tiyatroda ne değişti?</div>
+    <div class="mnemonic-item"><strong>KURUMSAL MERCEKİ:</strong> Hangi kurum ne zaman kuruldu, kim kurdu, nasıl değişti?</div>
+    <div class="mnemonic-item"><strong>ESTETİK MERCEKİ:</strong> Türkiye dünya ile nasıl ilişkilendi? (Brecht, Grotowski, In-yer-face…) Yerli hibridler nasıl oluştu?</div>
+  </div>
+  <p class="quiz-prompt">Kompozisyondaki boşlukları doldurma formatında 35 puanlık soru — isimler, tarihler ve bağlamlar kritik!</p>
+</section>
+
+<!-- 1910lar -->
+<section class="decade" id="1910">
+  <div class="decade-header">
+    <div class="decade-label">1910lar</div>
+    <div class="decade-context">Osmanlı'nın son dönemi — İlk profesyonel tiyatro kurumu</div>
+  </div>
+
+  <div class="section-note">Kilit İsimler</div>
+  <div class="people-grid">
+    <div class="person-card foreign">
+      <div class="role-tag">Kurucu Yönetici · Fransız</div>
+      <h3>André Antoine</h3>
+      <div class="dates">1858 – 1943</div>
+      <div class="fact">Darülbedayi-i Osmani'nin ilk kurucu yöneticisi. Naturalizm'in öncüsü, Théâtre Libre'nin kurucusu.</div>
+      <div class="memory-box">ANTİ+ONE = "anti" biri geldi, kurdu gitti. Fransız, naturalist, 1858–1943.</div>
+    </div>
+  </div>
+
+  <div class="section-note">Kurumsal Kilometre Taşları</div>
+  <div class="events-grid">
+    <div class="event-card milestone">
+      <span class="year-badge">1914</span>
+      <h4>Darülbedayi-i Osmani Kuruldu</h4>
+      <p>Osmanlı'nın ilk konservatuvarı. İlk ödenekli tiyatro binası.</p>
+      <div class="memory-box">1914 = Birinci Dünya Savaşı yılı. Savaş başlarken tiyatro da başladı.</div>
+    </div>
+    <div class="event-card milestone">
+      <span class="year-badge">1916</span>
+      <h4>Profesyonel Topluluğa Dönüşüm</h4>
+      <p>Günümüzdeki <strong>İBB Şehir Tiyatroları</strong>'nın temeli bu kurumdur.</p>
+      <div class="memory-box">İBB = "İstanbul Büyükşehir Belediyesi" — Belediye tiyatrosunun kökü 1914'e gider!</div>
+    </div>
+  </div>
+</section>
+
+<!-- 1920ler -->
+<section class="decade" id="1920">
+  <div class="decade-header">
+    <div class="decade-label">1920ler</div>
+    <div class="decade-context">Cumhuriyet'in kuruluşu — Modernleşme ve denetim</div>
+  </div>
+
+  <div class="people-grid">
+    <div class="person-card turkish">
+      <div class="role-tag">Sanat Yönetmeni · Yönetmen</div>
+      <h3>Muhsin Ertuğrul</h3>
+      <div class="dates">1892 – 1979</div>
+      <div class="fact">Erken Cumhuriyet döneminin en önemli tiyatro insanı. 1927–1949 Darülbedayi sanat yönetmeni. 1947'de Tatbikat Sahnesi, 1949'da ilk Devlet Tiyatrosu sanat yönetmeni. Bölgesel tiyatroların kurulmasına öncülük etti.</div>
+      <div class="memory-box">MUHSİN = "çok iyilik eden". Türk tiyatrosuna en çok iyiliği yapan adam. 1892–1979 = neredeyse 90 yıl yaşadı.</div>
+    </div>
+
+    <div class="person-card banned">
+      <div class="role-tag">İlk Müslüman Kadın Oyuncu</div>
+      <h3>Afife Jale</h3>
+      <div class="dates">1902 – 1941</div>
+      <div class="fact">1920'de Darülbedayi'de <em>kaçak</em> olarak sahneye çıktı (Müslüman kadınlara yasak döneminde). Soruşturma açıldı. Cumhuriyet sonrasında da "saygıdeğer kadın oyuncu" profiline (evli, çocuklu) uymadığı için iş bulamadı. 1926 Medeni Kanunu Md. 158.</div>
+      <div class="memory-box">AFİFE = "iffetli, namuslu" demek ama hayatı tam tersi baskıyla doldu. Trajik ironi. Genç öldü: 39 yaşında.</div>
+    </div>
+
+    <div class="event-card" style="background:white; border:1.5px solid var(--aged); border-radius:4px; padding:22px 24px;">
+      <div class="role-tag" style="font-family:'DM Mono',monospace; font-size:10px; letter-spacing:2px; text-transform:uppercase; color:var(--teal); margin-bottom:6px;">Besteci · Operet</div>
+      <h3 style="font-family:'Playfair Display',serif; font-size:20px; font-weight:700; margin-bottom:2px;">Muhlis Sabahattin Ezgi</h3>
+      <div class="dates" style="font-family:'DM Mono',monospace; font-size:11px; color:var(--muted); margin-bottom:12px;">Ayşe Opereti bestecisi (1922)</div>
+      <div class="fact" style="font-size:14.5px; line-height:1.6; color:#3a3028;">Ayşe Opereti: 13 Ağustos 1923'te İzmir'de Mustafa Kemal izledi. 1929'da Samsun'da, 1940'lara dek popüler kaldı. 2006'da Gülriz Sururi yeniden sahneledi.</div>
+      <div class="memory-box">SABAHATTİN → sabah + sesin = sabahın erken sesli opereti. 1923 = Cumhuriyet'in ilan yılı — hem yurt hem sahne doğdu.</div>
+    </div>
+  </div>
+
+  <div class="events-grid">
+    <div class="event-card censored">
+      <span class="year-badge">1920ler sonu</span>
+      <h4>Geleneksel Formların Denetim Altına Alınması</h4>
+      <p>Karagöz-Hacivat, meddah, orta oyunu, kanto → devlet denetimine girdi. Büyük ölçüde yok olurken <strong>Karagöz CHP ideolojisiyle yeniden icat edildi</strong>.</p>
+      <div class="memory-box">"İcat edilmiş gelenek" — Hobsbawm'ın kavramı burada canlı örnek. Karagöz = CHP propagandası.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 1930lar -->
+<section class="decade" id="1930">
+  <div class="decade-header">
+    <div class="decade-label">1930lar</div>
+    <div class="decade-context">Ankara Konservatuvarı — Opera — Yasaklar</div>
+  </div>
+
+  <div class="people-grid">
+    <div class="person-card foreign">
+      <div class="role-tag">Konservatuvar Kurucusu · Alman</div>
+      <h3>Carl Ebert</h3>
+      <div class="dates">1887 – 1980</div>
+      <div class="fact">1936'da kurulan Ankara Devlet Konservatuarı'nın kurucusu. Nazi Almanyası'ndan kaçan sanatçı.</div>
+      <div class="memory-box">EBERT → "Albert" gibi ses. Alman, Ankara'ya kaçtı. 1887–1980 = 93 yıl yaşadı!</div>
+    </div>
+
+    <div class="person-card foreign">
+      <div class="role-tag">Danışman Besteci · Alman</div>
+      <h3>Paul Hindemith</h3>
+      <div class="dates">1895 – 1963</div>
+      <div class="fact">Ankara Devlet Konservatuarı'nın kurulmasını öneren Alman besteci. Atatürk'ün daveti üzerine Türkiye'ye geldi.</div>
+      <div class="memory-box">HİNDE-MİTH = "arka-mit" → arkadan gelen mit gibi. Konservatuvarın mimarı. Hindemith → "hinde" = arka, zemin hazırlayan.</div>
+    </div>
+
+    <div class="person-card turkish">
+      <div class="role-tag">Öne Çıkan Kadın Oyuncu</div>
+      <h3>Bedia Muvahhit</h3>
+      <div class="dates">1897 – 1994</div>
+      <div class="fact">1930'ların öne çıkan kadın oyuncularından. 97 yıl yaşadı — sahne çok uzun tuttu!</div>
+      <div class="memory-box">BEDİA = güzel, zarif. MUVAHHID = tevhid inancında olan. 1897–1994 = tam 97 yıl!</div>
+    </div>
+
+    <div class="person-card turkish">
+      <div class="role-tag">Oyuncu · Genç Ölen</div>
+      <h3>Neyyire Neyir</h3>
+      <div class="dates">1902 – 1943</div>
+      <div class="fact">1930'ların öne çıkan kadın oyuncularından. 41 yaşında vefat etti.</div>
+      <div class="memory-box">NEYYİRE NEYİR — iki "ney" sesi. Sesi olan, erken susulan. Afife Jale gibi (1941) çok genç öldü (1943).</div>
+    </div>
+
+    <div class="person-card turkish">
+      <div class="role-tag">Oyuncu · İkonik</div>
+      <h3>Cahide Sonku</h3>
+      <div class="dates">1919 – 1981</div>
+      <div class="fact">1930'ların ve sonrasının en ikonik kadın oyuncularından. Hem sahne hem sinema.</div>
+      <div class="memory-box">CAHİDE SONKU = "cahide son+ku" → sonuncusu, en iyisi. 1919 yılı = Kurtuluş Savaşı'nın başladığı yıl.</div>
+    </div>
+
+    <div class="person-card turkish">
+      <div class="role-tag">Oyun Yazarı · Komünist · Yasaklı</div>
+      <h3>Nâzım Hikmet</h3>
+      <div class="dates">1902 – 1963</div>
+      <div class="fact"><strong>İki eseri bu dönemde:</strong> (1) <em>Kafatası</em> (1932) — ABD tıp kapitalizmini eleştiriyor, Meyerhold biyomekaniği, 3. gösterimde yasaklandı. (2) <em>Lüküs Hayat</em> (1933) — Cemal Reşit Rey bestesi, Ekrem Reşid Rey'in sözleri.</div>
+      <div class="memory-box">NAZIM = düzenleyen, şair. Her eseri düzensizlik suçlamasıyla yasaklandı. Kafatası → kafa kaldıranın kafası kesildi.</div>
+    </div>
+  </div>
+
+  <div class="events-grid">
+    <div class="event-card milestone">
+      <span class="year-badge">1934</span>
+      <h4>Özsoy Operası</h4>
+      <p>Atatürk & Rıza Şah buluşması için bestelenmiş. Premier: 19 Haziran 1934, Ankara Halkevi. 2024'te bu operaya dair film yapıldı.</p>
+      <div class="memory-box">ÖZSOY = "öz soy" — iki lider, ortak kök mitini sahneledi. Devlet operası = devlet diplomasisi!</div>
+    </div>
+    <div class="event-card milestone">
+      <span class="year-badge">1933</span>
+      <h4>Lüküs Hayat Opereti</h4>
+      <p>Besteci: Cemal Reşit Rey. Yazar: Ekrem Reşid Rey. Şarkı sözleri: Nâzım Hikmet. (Rey kardeşlerin eseri!)</p>
+      <div class="memory-box">LÜKÜS = lüks. İki REY kardeş + bir NAZIM = üç büyük isim. Hâlâ sahneleniyor.</div>
+    </div>
+    <div class="event-card censored">
+      <span class="year-badge">1932</span>
+      <h4>Kafatası Yasağı</h4>
+      <p>Muhsin Ertuğrul ısmarladı. Meyerhold biyomekaniği + Mayakovski etkisi. "Baytarlık mesleğini küçük düşürdüğü" gerekçesiyle 3. gösterimde yasaklandı.</p>
+      <div class="memory-box">KAFATASI → kafası olan yasaklandı. Gerekçe: veterinerlik hakaret — en absürd sansür gerekçesi.</div>
+    </div>
+    <div class="event-card milestone">
+      <span class="year-badge">1936</span>
+      <h4>Ankara Devlet Konservatuarı</h4>
+      <p>Paul Hindemith önerisiyle, Carl Ebert kurdu. Max Reinhardt ekolü temel alındı.</p>
+      <div class="memory-box">Almanya'dan kaçan üç isim: Hindemith + Ebert + Reinhardt ekolü → Ankara'yı Avrupa yaptılar.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 1940lar -->
+<section class="decade" id="1940">
+  <div class="decade-header">
+    <div class="decade-label">1940lar</div>
+    <div class="decade-context">Devlet Tiyatrosu'nun kuruluşu — Bale — İcat edilmiş Karagöz</div>
+  </div>
+
+  <div class="people-grid">
+    <div class="person-card turkish">
+      <div class="role-tag">Akademisyen · Tiyatro Kuramcısı</div>
+      <h3>İsmail Hakkı Baltacıoğlu</h3>
+      <div class="dates">1886 – 1978</div>
+      <div class="fact">1941'de "Tiyatro" kitabını yayınladı. "Öz tiyatro" kavramını öne sürdü: Batı taklitçiliğine karşı, orta oyunu + Karagöz + meddahı modern yapıyla birleştiren anlayış. CHP Karagöz kitabının yazarlarından.</div>
+      <div class="memory-box">BALTACI-OĞLU = balta + oğlu → Batı taklitçiliğini baltalayanın oğlu. "Öz tiyatro" = özümüzden.</div>
+    </div>
+
+    <div class="person-card foreign">
+      <div class="role-tag">Bale Kurucusu · İngiliz</div>
+      <h3>Dame Ninette de Valois</h3>
+      <div class="dates">1898 – 2001</div>
+      <div class="fact">Royal Ballet'in kurucusu. 1947'de İstanbul'u ziyaret etti. 1948'de Yeşilköy'de bale okulu açtı. 1950'de Ankara'ya taşındı. Türk Balesi üzerindeki etkisi 1970'ler ortasına kadar sürdü. 103 yıl yaşadı!</div>
+      <div class="memory-box">DE VALOIS = "validen" geliyor gibi. Türk balesinin anası. 1898–2001 = tam iki yüzyıl aştı!</div>
+    </div>
+  </div>
+
+  <div class="timeline-row">
+    <strong>Devlet Tiyatrosu Kuruluş Zinciri:</strong><br>
+    Ankara Devlet Konservatuarı (1936, Max Reinhardt ekolü) → <strong>Tatbikat Sahnesi</strong> (1941) → <strong>TBMM 5441 sayılı yasa ile Devlet Tiyatrosu</strong> (10 Haziran 1949)
+  </div>
+
+  <div class="events-grid">
+    <div class="event-card censored">
+      <span class="year-badge">1941</span>
+      <h4>"Cumhuriyet Karagöz"ünün İcadı</h4>
+      <p>CHP yayını: <em>Karagöz: İki Mukaddeme ve Yedi Senaryoyu Havidir</em> (Ankara, 1941). Yazarlar: Baltacıoğlu + Rahmi Balaban + <strong>Hayali Küçük Ali</strong>. En başarılı metinler Hayali Küçük Ali'ye ait.</p>
+      <div class="memory-box">HAYALİ KÜÇÜK ALİ → en küçük isim, en büyük metin. Karagöz oynatıcısı olarak asıl tadı o verdi.</div>
+    </div>
+    <div class="event-card milestone">
+      <span class="year-badge">10 Haz 1949</span>
+      <h4>Devlet Tiyatrosu Kanunu</h4>
+      <p>TBMM 5441 sayılı yasa. İlk sanat yönetmeni: <strong>Muhsin Ertuğrul</strong>. Bölgesel tiyatroların kuruluşuna öncülük etti.</p>
+      <div class="memory-box">5441 sayısı: "Beş dört dört bir" — beş yıl sonra kurulur, dört duvarı tiyatro, dört köşesi devlet, bir Muhsin.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 1950ler -->
+<section class="decade" id="1950">
+  <div class="decade-header">
+    <div class="decade-label">1950ler</div>
+    <div class="decade-context">Özel tiyatroların yükselişi — Üniversite tiyatroları</div>
+  </div>
+
+  <div class="people-grid">
+    <div class="person-card turkish">
+      <div class="role-tag">Aktör · Kent Oyuncuları Kurucusu</div>
+      <h3>Yıldız Kenter</h3>
+      <div class="dates">1928 – 2019</div>
+      <div class="fact">Müşfik Kenter ile birlikte 1951'de Kent Oyuncuları'nı kurdu. Türk tiyatrosunun simge isimlerinden.</div>
+      <div class="memory-box">YILDIZ + MÜŞFİK = gökyüzü + şefkat. Kenter kardeşler: "Kent" oyuncuları kurdu, kentte kaldı.</div>
+    </div>
+
+    <div class="person-card turkish">
+      <div class="role-tag">Aktör · Kent Oyuncuları Kurucusu</div>
+      <h3>Müşfik Kenter</h3>
+      <div class="dates">1932 – 2012</div>
+      <div class="fact">Yıldız Kenter'in kardeşi. 1951'de Kent Oyuncuları kuruluşunda beraber. 80 yaşında vefat etti.</div>
+      <div class="memory-box">MÜŞFİK = şefkatli. Tiyatroyu şefkatle kurdu. 1932–2012 = 80 yıl.</div>
+    </div>
+
+    <div class="person-card turkish">
+      <div class="role-tag">Tiyatro Direktörü · Müzikal</div>
+      <h3>Haldun Dormen</h3>
+      <div class="dates">1928 – 2026</div>
+      <div class="fact">1957'de Dormen Tiyatrosu'nu kurdu. Müzikaller ve ticari komedi. 98 yıl yaşadı — sunum tarihinde (2026) henüz hayatta!</div>
+      <div class="memory-box">DORMEN → "dor-men" = doruk + men(im). Ticari tiyatronun doruğu. 1928–2026 = tam 98 yıl. Sınıf tarihine sığdı!</div>
+    </div>
+  </div>
+
+  <div class="events-grid">
+    <div class="event-card milestone">
+      <span class="year-badge">1951</span>
+      <h4>Kent Oyuncuları Kuruldu</h4>
+      <p>Kenter kardeşlerin tiyatrosu. Türkiye'nin en köklü bağımsız tiyatro topluluklarından.</p>
+    </div>
+    <div class="event-card milestone">
+      <span class="year-badge">1953</span>
+      <h4>Gençlik Tiyatrosu</h4>
+      <p>İÜ Talebe Birliği öğrencileri kurdu. Avni Dilligil yönetti. 1968'e kadar aktif. Türkiye'de üniversite tiyatrosu geleneğinin ilk önemli örneği. 1959-60 sezonunda Erlangen Festivali'ne "Papuçcu Ahmed'in Garip Maceraları" (1809) ile katıldı.</p>
+      <div class="memory-box">PAPUÇCU AHMED = 1809'da yazılmış Türk oyunu, 1959'da Almanya'ya gitti. 150 yıl sonra uluslararası sahne!</div>
+    </div>
+    <div class="event-card milestone">
+      <span class="year-badge">1957</span>
+      <h4>Ankara Devlet Balesi Kuruldu</h4>
+      <p>Devlet Bale Okulu'nun ilk mezunlarıyla.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 1960lar -->
+<section class="decade" id="1960">
+  <div class="decade-header">
+    <div class="decade-label">1960lar</div>
+    <div class="decade-context" style="color:var(--red); font-weight:bold;">⚠ SINAV İÇİN EN KRİTİK DÖNEM</div>
+  </div>
+
+  <div class="mnemonic-section">
+    <h3>1964 Yılı: Dört Büyük Olay</h3>
+    <div class="mnemonic-item"><strong>1.</strong> "Brecht Olayı" — Epik Tiyatro Türkiye'ye gelişinin krizi</div>
+    <div class="mnemonic-item"><strong>2.</strong> <em>Keşanlı Ali Destanı</em> prömiyeri (31 Mart 1964) — Haldun Taner</div>
+    <div class="mnemonic-item"><strong>3.</strong> Ankara Üni. DTCF Tiyatro Bölümü kuruldu (Metin And, Sevda Şener, Özdemir Nutku, Turgut Özakman)</div>
+    <div class="mnemonic-item"><strong>4.</strong> Çeşmebaşı Balesi — Dame de Valois önderliğinde</div>
+  </div>
+
+  <div class="people-grid">
+    <div class="person-card turkish">
+      <div class="role-tag">Oyun Yazarı · Kabare Tiyatrosu</div>
+      <h3>Haldun Taner</h3>
+      <div class="dates">1915 – 1986</div>
+      <div class="fact"><strong>Keşanlı Ali Destanı</strong> (prömiyeri 31 Mart 1964): Epik Tiyatro + Osmanlı komedi geleneği (Karagöz, Orta Oyunu, meddah) sentezi. Yerel hibrid modelin şaheseri. Kabare tiyatrosu öncüsü.</div>
+      <div class="memory-box">TANER → "tan"ın eri = şafağın adamı. Brecht + geleneksel = yeni bir tan yeri açtı. Keşanlı Ali = gecekondunun destan kahramanı.</div>
+    </div>
+
+    <div class="person-card turkish">
+      <div class="role-tag">Oyuncu-Yönetmen · Tiyatro Kurucusu</div>
+      <h3>Gülriz Sururi</h3>
+      <div class="dates">1929 – 2018</div>
+      <div class="fact">Engin Cezzar ile 1962'de tiyatro kurdu. Keşanlı Ali Destanı (1964) bu tiyatroda prömier yaptı. Ayşe Opereti'ni 2006'da yeniden sahneledi. Türkiye'deki ilk Western müzikali "Hair"i sahneledi (1971).</div>
+      <div class="memory-box">GÜLRİZ = gülen yüz. SURURI = sevinç. İki güzel isim — iki güzel oyuncu. Cezzar ile: "Gülriz+Cezzar = cezbeden gülen yüz."</div>
+    </div>
+
+    <div class="person-card turkish">
+      <div class="role-tag">Oyuncu-Yönetmen · Tiyatro Kurucusu</div>
+      <h3>Engin Cezzar</h3>
+      <div class="dates">1935 – 2017</div>
+      <div class="fact">Gülriz Sururi ile 1962'de tiyatro kurdu. James Baldwin'in "Düşenin Dostu" oyununu (erkek-erkeğe tecavüz) 1969-70 sezonunda yönetti. Bu yapım ilk LBGTİQ içerikli çağdaş oyunlardan biri.</div>
+      <div class="memory-box">CEZZAR = "cezbeden" ya da "kasap" anlamında. Baldwin'in sert konulu oyununu cesurca yönetti.</div>
+    </div>
+
+    <div class="person-card turkish">
+      <div class="role-tag">Tiyatro Kurucusu · Direktör</div>
+      <h3>Genco Erkal</h3>
+      <div class="dates">1938 – 1924 <span style="color:var(--red)">(?)</span></div>
+      <div class="fact">1969'da <strong>Dostlar Tiyatrosu</strong>'nu Gençlik Tiyatrosu'nda yetişmiş bir ekiple kurdu. Türk tiyatrosunun en uzun ömürlü bağımsız topluluklarından.</div>
+      <div class="memory-box">GENCO = "genç" kökünden. Gençlik Tiyatrosu'ndan çıktı, Dostlar Tiyatrosu'nu kurdu. DOSTLAR = dayanışma.</div>
+    </div>
+
+    <div class="person-card turkish">
+      <div class="role-tag">Tiyatrocu · Sansür Mağduru</div>
+      <h3>Lale Oraloğlu</h3>
+      <div class="dates">Kurucu</div>
+      <div class="fact"><strong>Lysistrata yasağı (1967):</strong> Oraloğlu Tiyatrosu Aristofanes'in Lysistrata'sını "Kadınlar I-Ih Derse" adıyla sahneledi. Dönemin valisi "toplum ahlakına zararlı" buldu ve yasakladı. Lale Oraloğlu <strong>17 günlük açlık grevi</strong> yaptı.</div>
+      <div class="memory-box">LALE = lale çiçeği, nazik ama 17 gün aç kaldı! Oraloğlu → "oral" yani söylemle direndi.</div>
+    </div>
+  </div>
+
+  <div class="section-note">Düşünce Akımları ve Eserler</div>
+  <div class="events-grid">
+    <div class="event-card political">
+      <span class="year-badge">1961</span>
+      <h4>1961 Anayasası → Sol Tiyatronun Gelişimi</h4>
+      <p>Liberal ortam, siyasi tiyatroyu besledi. Sol tiyatronun altın çağı bu dönemde başladı.</p>
+    </div>
+    <div class="event-card milestone">
+      <span class="year-badge">1963</span>
+      <h4>Kiss Me, Kate — İlk Batılı Müzikal</h4>
+      <p>Ankara'da Encompass New Opera Theatre → İstanbul. Cüneyt Gökçer ve Todd Bolender öncülüğünde. Türk tiyatro tarihinde dönüm noktası.</p>
+      <div class="memory-box">CÜNEYT GÖKÇER + TODD BOLENDER = Türk+Amerikalı ikili. "Kiss Me Kate" → Türkiye'yi Batılı müzikal ile öptü.</div>
+    </div>
+    <div class="event-card milestone">
+      <span class="year-badge">1963</span>
+      <h4>Absürd Tiyatro Türkiye'de</h4>
+      <p><strong>Godot'yu Beklerken</strong> (Beckett) → Erdal Öz çevirisi, Ankara Sanat Tiyatrosu'nun ilk oyunu. <strong>Kel Şarkıcı</strong> (Ionesco) → Can Yücel çevirisi, Sahne Z topluluğu.</p>
+      <div class="memory-box">ERDAL ÖZ → Beckett'i bekledi, Öz'ü buldu. CAN YÜCEL → Ionesco'nun "Kel Şarkıcı"sını Türkçeye giydirdi.</div>
+    </div>
+    <div class="event-card milestone">
+      <span class="year-badge">1965</span>
+      <h4>Çeşmebaşı Balesi</h4>
+      <p>Besteci: <strong>Ferit Tüzün</strong>. Dame de Valois önderliğinde. Türk motiflerini baleyle harmanlayan ilk ulusal bale.</p>
+      <div class="memory-box">TÜZÜN → "düzgün, tüze uygun". Türk balesinin en düzgün eseri. Çeşmebaşı → su başı gibi kaynak eser.</div>
+    </div>
+    <div class="event-card milestone">
+      <span class="year-badge">1965</span>
+      <h4>Çay ve Sempati — İlk LBGTİQ Oyunu</h4>
+      <p>Zeki Müren başroldeydi. Türkiye'de eşcinsellik içerikli kayda geçen ilk çağdaş oyun.</p>
+      <div class="memory-box">ZEKİ MÜREN = "zeki" ve "müren" (ırık, çatlak). Tabu kırdı. Çay ve Sempati → bir fincan şefkat.</div>
+    </div>
+  </div>
+
+  <div class="mnemonic-section">
+    <h3>Brecht Etkisi — Epik Tiyatro Türkiye'ye Giriyor</h3>
+    <div class="mnemonic-item"><strong>BERTOLT BRECHT (1898–1956):</strong> Epik tiyatro, yabancılaştırma etkisi (Verfremdungseffekt). Marx'ın Entfremdung kavramından ilham.</div>
+    <div class="mnemonic-item"><strong>MEİ LANFANG (1894–1961):</strong> Çin opera ustası. 1935'te Moskova'da Brecht ile tarihi buluşma. Pekin Operası → yabancılaştırma ilham kaynağı.</div>
+    <div class="mnemonic-item"><strong>Türkiye'ye özgü hibrid:</strong> Brecht + Karagöz + Orta Oyunu + meddah = Haldun Taner modeli.</div>
+    <div class="mnemonic-item"><strong>"Brecht Olayı" (1964):</strong> Beklan Algan'ın yönettiği oyun sonrası sansür girişimi, destekçi seyircilerle dayanışma.</div>
+  </div>
+</section>
+
+<!-- 1970ler -->
+<section class="decade" id="1970">
+  <div class="decade-header">
+    <div class="decade-label">1970ler</div>
+    <div class="decade-context">12 Mart Muhtırası — Militan Tiyatro — Yasaklar</div>
+  </div>
+
+  <div class="people-grid">
+    <div class="person-card turkish">
+      <div class="role-tag">Oyun Yazarı · Siyasi Tiyatro</div>
+      <h3>Vasıf Öngören</h3>
+      <div class="dates">1938 – 1984</div>
+      <div class="fact">Kurduğu tiyatro topluluğu "gizli örgüt" sayılarak 6 yıl 8 ay hüküm giydi. Kendisi 2 yıl cezaevinde kaldı. Affedildi. 1977'de <strong>Zengin Mutfağı</strong>'nı yazdı. 12 Mart Muhtırası'nın en ağır bedelini ödeyen tiyatroculardan. 1980'de Almanya'ya, ardından Hollanda'ya gitti. 1984'te yurtdışında vefat etti.</div>
+      <div class="memory-box">ÖNGÖREN → "önünü gören" ama onu göremeyen devlet baskı yaptı. Zengin Mutfağı → zenginlerin mutfağı kaynıyordu, yoksullar açtı.</div>
+    </div>
+
+    <div class="person-card turkish">
+      <div class="role-tag">Tiyatrocu · Kavuk Devralıcı</div>
+      <h3>Erkan Yücel</h3>
+      <div class="dates">Aktif 1970ler</div>
+      <div class="fact">İsmail Dümbüllü'den kavuğu devraldı. Devrimci Ankara Sanat Tiyatrosu. <em>Vatandaş Hamdi Abdülhamit ve Süleyman'a Karşı</em> (1974), <em>Deprem ve Zulüm</em> (1977).</div>
+      <div class="memory-box">ERKAN = "er"lerin kanı, cesur. Kavuğu devlet baskısı altında taşıdı. Dümbüllü'den devraldı, devrim tiyatrosu kurdu.</div>
+    </div>
+  </div>
+
+  <div class="events-grid">
+    <div class="event-card political">
+      <span class="year-badge">1968–71</span>
+      <h4>Militan Siyasi Tiyatro</h4>
+      <p>Üniversite ve fabrika işgalleri, halk gösterileri. Sahne sokağa taştı.</p>
+    </div>
+    <div class="event-card political">
+      <span class="year-badge">1968–71</span>
+      <h4>Devrim İçin Hareket Tiyatrosu</h4>
+      <p>Amerikalı <strong>Bread and Puppet</strong>'tan etkilendi. Vietnam Savaşı karşıtı dev kuklalar kullanılan sokak gösterileri.</p>
+      <div class="memory-box">BREAD AND PUPPET = "ekmek ve kukla" — yoksulların tiyatrosu Türkiye'ye ilham verdi.</div>
+    </div>
+    <div class="event-card milestone">
+      <span class="year-badge">11 Mar 1971</span>
+      <h4>"Hair" Müzikali</h4>
+      <p>Gülriz Sururi–Engin Cezzar Tiyatrosu'nda açıldı. Büyük başarı kazandı.</p>
+      <div class="memory-box">12 Mart muhtırası = 12 Mart 1971. "Hair" = 11 Mart! Bir gün önce özgürlük sahnede, bir gün sonra muhtıra masada.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 1980ler -->
+<section class="decade" id="1980">
+  <div class="decade-header">
+    <div class="decade-label">1980ler</div>
+    <div class="decade-context">12 Eylül Darbesi — Sansür ve Oto-sansür — Türk-İslam Sentezi</div>
+  </div>
+
+  <div class="people-grid">
+    <div class="person-card turkish">
+      <div class="role-tag">Komedyen · Kavuk Devralıcı</div>
+      <h3>Ferhan Şensoy</h3>
+      <div class="dates">1951 – 2021</div>
+      <div class="fact">Ortaoyuncular topluluğu. Münir Özkul kavuğunu 1989'da Ferhan Şensoy'a devretti — <em>İstanbul'u Satıyorum</em> oyunundaki doğaçlama yeteneği sebebiyle.</div>
+      <div class="memory-box">FERHAN = ferhah+an = sevinçli an. "İstanbul'u Satıyorum" → siyasi eleştiriyi satış yaparken söyledi. ORTAOYUNCULAR = orta oyununun mirası.</div>
+    </div>
+
+    <div class="person-card turkish">
+      <div class="role-tag">Oyuncu · Sansür Davası</div>
+      <h3>Işık Yenersu</h3>
+      <div class="dates">d. 1942</div>
+      <div class="fact">1983'te TCK 159 kapsamında "Türklüğü aşağılama" suçlamasıyla yargılandı. Sebebi: Fransa'da Nâzım Hikmet şiiri okumak!</div>
+      <div class="memory-box">IŞIK YENERSU = ışık + yener + su. Işık yanarken yargılandı. Nâzım'ın şiiri Fransa'da bile Türkiye'de suç sayıldı.</div>
+    </div>
+
+    <div class="person-card turkish">
+      <div class="role-tag">Oyun Yazarı · Tarihsel Oyunlar</div>
+      <h3>Turan Oflazoğlu</h3>
+      <div class="dates">d. 1932</div>
+      <div class="fact">Osmanlı sultanları ve tarihi figürler üzerine oyunlar. Türk-İslam Sentezi ideolojisinin tiyatrodaki yansıması. 1980–90'lar boyunca Devlet Tiyatroları repertuvarında.</div>
+      <div class="memory-box">TURAN = Türk mitolojik yurdundan gelir. OFLAZOĞLU → devletin "yerli ve milli" talebini sahneledi.</div>
+    </div>
+  </div>
+
+  <div class="events-grid">
+    <div class="event-card censored">
+      <span class="year-badge">1982</span>
+      <h4>Barış Gezegeni Yasağı</h4>
+      <p>Ülker Köksal'ın antimilitarist çocuk oyunu. Kültür Bakanlığı 1979'da baskı yaptı. 1982'de İstanbul Devlet Tiyatrosu'nda sahnelenirken darbe yönetimi tarafından yasaklandı.</p>
+      <div class="memory-box">ÜLKER KÖKSAL → "ülker" (yıldız kümesi) + köklü. Çocuk oyunu dahi tehlikeli bulundu.</div>
+    </div>
+    <div class="event-card milestone">
+      <span class="year-badge">1980–82</span>
+      <h4>Hisseli Harikalar Kumpanyası</h4>
+      <p>Dormen Tiyatrosu, Haldun Dormen'in müzikal komedisi. Dönemin apolitikleştirme politikasını yansıtır. Drag queen karakteri sansürsüz sahnelendi — büyük ironi!</p>
+    </div>
+    <div class="event-card political">
+      <span class="year-badge">1985–86</span>
+      <h4>Hırçın Kız (Yücel Erten)</h4>
+      <p>Sansürü aşma stratejisi: Batılı klasik metinleri çağdaş Türkiye gündemine uyarlama. Yücel Erten, Ankara DT için hazırladı.</p>
+      <div class="memory-box">YÜCEL ERTEN → Shakespeare'in "Hırçın Kız"ını sansür döneminde söyleme aracı yaptı.</div>
+    </div>
+    <div class="event-card milestone">
+      <span class="year-badge">1989</span>
+      <h4>IKSV Uluslararası Tiyatro Festivali</h4>
+      <p>İstanbul'da başladı. Türkiye'nin dünyaya açılan tiyatro penceresi.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 1990lar -->
+<section class="decade" id="1990">
+  <div class="decade-header">
+    <div class="decade-label">1990lar</div>
+    <div class="decade-context">Kürt Tiyatrosu — Alternatif Sahneler — Trajedi: Madımak</div>
+  </div>
+
+  <div class="events-grid">
+    <div class="event-card milestone">
+      <span class="year-badge">1991</span>
+      <h4>Kürtçe Yasağının Kaldırılması</h4>
+      <p><strong>Mezopotamya Kültür Merkezi</strong> kuruldu. Kürt tiyatrosu kurumsallaştı. 2000'lere uzanan etki: Amed Şehir Tiyatrosu (Diyarbakır).</p>
+      <div class="memory-box">MEZOPOTAMYA = "iki nehir arası". İki kültür arası: Türk devleti + Kürt sanatı nihayet mümkün oldu.</div>
+    </div>
+    <div class="event-card milestone">
+      <span class="year-badge">1991</span>
+      <h4>Grotowski — Yoksul Tiyatro</h4>
+      <p>Jerzy Grotowski'nin tekniği <em>Mimesis</em> dergisinde kapsamlı dosyayla tanıtıldı. Kürt tiyatrocular yoğun kullandı. Konservatuvar dışından, Kürtçe tiyatro aracılığıyla Türkiye'ye girdi.</p>
+      <div class="memory-box">GROTOWSKI = "grota" (mağara) + "owski". Mağara sahnesi: soyut, beden odaklı, minimum dekor. Kürt tiyatrosuna ideal!</div>
+    </div>
+    <div class="event-card milestone">
+      <span class="year-badge">1994</span>
+      <h4>Birim Tiyatro / Birim Atölye (AKM)</h4>
+      <p>Devlet Tiyatroları'nın deneysel kolu. Oyuncular tam özerklik talep etti → Hamlet sonrası kapatıldı. Sahne Aziz Nesin Sahnesi adını aldı.</p>
+      <div class="memory-box">AZİZ NESİN = mizah ustası, otoriteyi güldürerek eleştirdi. Sahnesi o ruhla yaşadı.</div>
+    </div>
+    <div class="event-card political">
+      <span class="year-badge">1994</span>
+      <h4>Aspendos Opera ve Bale Festivali</h4>
+      <p>Antalya'daki tarihi Aspendos Antik Tiyatrosu'nda her yıl Eylül'de düzenleniyor.</p>
+      <div class="memory-box">ASPENDOS = 2000 yıllık antik tiyatro, modern opera ile buluştu. Tarih + sanat = festival.</div>
+    </div>
+    <div class="event-card censored">
+      <span class="year-badge">1993</span>
+      <h4>Madımak Olayı — 33 Sanatçı Öldürüldü</h4>
+      <p>Sivas'ta Pir Sultan Abdal Şenlikleri'nde İslamcılar Madımak Oteli'ni ateşe verdi. 33 sanatçı ve 2 otel çalışanı hayatını kaybetti.</p>
+      <div class="memory-box">MADİMAK = adı unutulmaz. 33 sanatçı → 33 mum gibi söndürüldü. Genco Erkal başrolde belgesel oyun yazdı: "Sivas '93".</div>
+    </div>
+  </div>
+</section>
+
+<!-- 2000ler -->
+<section class="decade" id="2000">
+  <div class="decade-header">
+    <div class="decade-label">2000ler</div>
+    <div class="decade-context">AKP dönemi başlangıcı — Bağımsız yeni mekanlar</div>
+  </div>
+
+  <div class="events-grid">
+    <div class="event-card political">
+      <span class="year-badge">2001</span>
+      <h4>Ekonomik Kriz → Bağımsız Tiyatro Yavaşladı</h4>
+      <p>Bazı gruplar dağıldı, bazıları mekanını kaybetti.</p>
+    </div>
+    <div class="event-card political">
+      <span class="year-badge">2002</span>
+      <h4>AKP İktidara Geldi</h4>
+      <p>2003'te Kültür ve Turizm Bakanlıkları birleştirildi. Kültür → turizm aracına dönüştürülmeye başlandı.</p>
+    </div>
+    <div class="event-card milestone">
+      <span class="year-badge">2003</span>
+      <h4>Çıplak Ayaklar Kumpanyası</h4>
+      <p>Türkiye'de bağımsız modern dans alanının önemli merkezi oldu.</p>
+    </div>
+    <div class="event-card milestone">
+      <span class="year-badge">2004</span>
+      <h4>Ashura</h4>
+      <p>13 dilde şarkılar (Türkçe, Arapça, Ermenice, Lazca, Yunanca, Rumca, Süryanice, Kürtçe, Pontus, Sefarad…). Zorunlu göç, kimlik, aidiyet, dil, dilsizlik. Müzisyen + şarkıcı + oyuncu bir arada.</p>
+      <div class="memory-box">ASHURA = 13 dil = Anadolu'nun tüm sesleri. Dilsizliği 13 dille anlattılar.</div>
+    </div>
+    <div class="event-card milestone">
+      <span class="year-badge">2005</span>
+      <h4>GarajİSTANBUL ve DOT Tiyatro</h4>
+      <p>Aynı yıl iki yeni bağımsız mekan. In-yer-face akımının Türkiye'ye gelişiyle eş zamanlı.</p>
+      <div class="memory-box">GARAJ = eski garaj → yeni sahne. DOT = nokta, sıfır noktası. Her ikisi de 2005: bağımsız tiyatronun ikinci baharı.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 2010lar -->
+<section class="decade" id="2010">
+  <div class="decade-header">
+    <div class="decade-label">2010lar</div>
+    <div class="decade-context">Gezi Sonrası — Kayyumlar — KHK İhraçları — Kadıköy'e Göç</div>
+  </div>
+
+  <div class="people-grid">
+    <div class="person-card banned">
+      <div class="role-tag">Oyun Yazarı · Sürgün</div>
+      <h3>Meltem Arıkan</h3>
+      <div class="dates">Aktif 2010lar</div>
+      <div class="fact"><em>Mi Minör</em> yazarı (2012, Arap Baharı ve Occupy'dan ilham). Mehmet Ali Alabora ve Pınar Öğün 2013 Gezi sonrası "Gezi'nin provasını yapmak"la suçlanarak ülkeyi terk etmek zorunda kaldı.</div>
+      <div class="memory-box">Mİ MİNÖR = müzikal ton: küçük, hüzünlü ama güçlü. İktidar bunu "prova" sandı. Üç isim: Arıkan + Alabora + Öğün.</div>
+    </div>
+    <div class="person-card turkish">
+      <div class="role-tag">Kürt Tiyatrosu · Yönetmen</div>
+      <h3>Berfîn Zenderlioğlu</h3>
+      <div class="dates">Aktif 2010lar</div>
+      <div class="fact">Şermola Performans (2008). <em>Disco No 5</em> oyununu yönetti (2011). 1980 darbesi sonrası Diyarbakır hapishanesindeki insan hakları ihlallerini soyut dille anlatan yapım 2010'ların simge oyunlarından.</div>
+      <div class="memory-box">BERFİN = Kürtçe "kar" demek. Beyaz, sessiz ama ağır. DISCO NO 5 = dans değil, hapis numarası.</div>
+    </div>
+    <div class="person-card banned">
+      <div class="role-tag">Muhafazakar Sanat İdeoloji</div>
+      <h3>İskender Pala</h3>
+      <div class="dates">2012 → günümüz</div>
+      <div class="fact">2012'de Muhafazakar Sanat Manifestosu (Zaman Gazetesi). Bugün T.C. Cumhurbaşkanlığı Kültür ve Sanat Politikaları Kurulu Başkanı. Görüşleri AKP'nin 2020'lerdeki sanat politikasını yansıtıyor.</div>
+      <div class="memory-box">İSKENDER = fatih. PALA = kılıç. "Kılıçla" kültür politikası belirledi. 2026'da Edusa Operası librettosunu yazdı.</div>
+    </div>
+  </div>
+
+  <div class="events-grid">
+    <div class="event-card political">
+      <span class="year-badge">2013 Gezi</span>
+      <h4>Kamu Fonu Kesintileri & İfade Kısıtlamaları</h4>
+      <p>657 sayılı yasa kapsamında siyasi ifade kısıtlamaları. Kamu tiyatrolarında güvencesizlik.</p>
+    </div>
+    <div class="event-card censored">
+      <span class="year-badge">15 Tem 2016</span>
+      <h4>Darbe Girişimi Sonrası Olağanüstü Hal</h4>
+      <p>İstanbul Şehir Tiyatrosu'ndan 20'den fazla kişi ihraç edildi. 2016–17 sezonu DT'ye tamamen "yerli ve milli" ısmarlandı.</p>
+    </div>
+    <div class="event-card censored">
+      <span class="year-badge">2016</span>
+      <h4>Amed Şehir Tiyatrosu Kapatıldı</h4>
+      <p>Diyarbakır'da kayyum atanmasıyla 28 yıllık tiyatro kapandı. Belediye Başkanı Gülten Kışanak'ın tutuklanması sonrası.</p>
+      <div class="memory-box">28 YIL = 1991'den 2016'ya. GÜLTEN KIŞANAK → tutuklandı, tiyatro kapandı. Sanatın kaderi siyasetle bağlandı.</div>
+    </div>
+    <div class="event-card censored">
+      <span class="year-badge">2016–17</span>
+      <h4>DTCF Tiyatro Bölümü KHK İhraçları</h4>
+      <p>7 akademisyen + 2 asistan ihraç edildi: Prof. N. Selda Öndül, Prof. Tülin Sağlam, Prof. Beliz Güçbilmez, Prof. Süreyya Karacabey ve diğerleri.</p>
+    </div>
+    <div class="event-card political">
+      <span class="year-badge">2010ler sonu</span>
+      <h4>Beyoğlu → Kadıköy</h4>
+      <p>İstanbul'un tiyatro merkezi Beyoğlu'dan siyasi baskılar sonucu Kadıköy'e taşındı. Bağımsız tiyatroların çoğu Kadıköy'e yerleşti.</p>
+      <div class="memory-box">BEYOĞLU → KADIKÖY = Avrupa yakası → Anadolu yakası. Sanat yakanın değişmesi siyasi baskının coğrafyası.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 2020ler -->
+<section class="decade" id="2020">
+  <div class="decade-header">
+    <div class="decade-label">2020ler</div>
+    <div class="decade-context">"Yönetme" dönemi — Neo-Osmanlı sanat politikası</div>
+  </div>
+
+  <div class="events-grid">
+    <div class="event-card political">
+      <span class="year-badge">29 Eki 2021</span>
+      <h4>Sinan Operası</h4>
+      <p>Yeni AKM'nin açılışı için ısmarlandı. Neo-Osmanlıcı projenin simgesi. Emine ve Tayyip Erdoğan izledi.</p>
+      <div class="memory-box">SİNAN = Mimar Sinan → Osmanlı'nın mimari dehası. Opera = devletin "yüceltme" aracı.</div>
+    </div>
+    <div class="event-card milestone">
+      <span class="year-badge">Mar 2026</span>
+      <h4>Edusa Operası</h4>
+      <p>Libretto: İskender Pala. Besteci: Güldiyar Tanrıdağlı (kadın besteci). AKP kültür politikasının devamlılığını yansıtıyor.</p>
+      <div class="memory-box">GÜLDIYAR TANRIDAĞI = tanrı dağından gül. Kadın besteci ön plana çıkarıldı — politikada "kadın" kartı.</div>
+    </div>
+    <div class="event-card milestone">
+      <span class="year-badge">2020ler</span>
+      <h4>Alışveriş Merkezi Blackbox'ları</h4>
+      <p>Zorlu PSM ve DasDas: AKP'nin neoliberal rejimi altında yeni büyük ticari tiyatro modeli. Hem müzikallere hem deneysel işlere ev sahipliği.</p>
+      <div class="memory-box">ZORLU + DASDAS = alışveriş + sanat. Sanatın "zorlu" bir pazara girişi. Market içinde blackbox: kapitalizm ile sanat çelişkisi sahnede.</div>
+    </div>
+    <div class="event-card political">
+      <span class="year-badge">2010→2020</span>
+      <h4>İktidar-Tiyatro Dönüşümü</h4>
+      <p>2010'lardaki "yok etmek"ten → 2020'lerdeki "yönetme"ye. Devlet Tiyatrosu & DOB yönetim kadrosu siyasi atamalarla şekillendi.</p>
+      <div class="memory-box">YOK ETMEK → YÖNETMEK. Artık sansür yerine ele geçirme stratejisi. "Bizi yönetir, bizim için üretir."</div>
+    </div>
+  </div>
+</section>
+
+<!-- KAVUK ZİNCİRİ -->
+<section class="decade" id="kavuk">
+  <div class="decade-header">
+    <div class="decade-label" style="font-size:36px;">Kavuk Devretme Zinciri</div>
+    <div class="decade-context">"Geleneğin icadı" — Hobsbawm kavramının canlı örneği</div>
+  </div>
+
+  <div class="kavuk-chain">
+    <h3>Kel Hasan Efendi'den Şevket Çoruh'a: Süreklilik Zinciri</h3>
+    <div class="chain">
+      <div class="chain-person">
+        <span class="chain-name">Kel Hasan Efendi</span>
+        <span class="chain-dates">1874–1921</span>
+      </div>
+      <div>
+        <span class="chain-arrow">→</span>
+        <span class="chain-year">devir</span>
+      </div>
+      <div class="chain-person">
+        <span class="chain-name">İsmail Dümbüllü</span>
+        <span class="chain-dates">1897–1973</span>
+      </div>
+      <div>
+        <span class="chain-arrow">→</span>
+        <span class="chain-year">1968</span>
+      </div>
+      <div class="chain-person">
+        <span class="chain-name">Münir Özkul</span>
+        <span class="chain-dates">1925–2018</span>
+      </div>
+      <div>
+        <span class="chain-arrow">→</span>
+        <span class="chain-year">1989</span>
+      </div>
+      <div class="chain-person">
+        <span class="chain-name">Ferhan Şensoy</span>
+        <span class="chain-dates">1951–2021</span>
+      </div>
+      <div>
+        <span class="chain-arrow">→</span>
+        <span class="chain-year">2016</span>
+      </div>
+      <div class="chain-person">
+        <span class="chain-name">Rasim Öztekin</span>
+        <span class="chain-dates">1959–2021</span>
+      </div>
+      <div>
+        <span class="chain-arrow">→</span>
+        <span class="chain-year">2020</span>
+      </div>
+      <div class="chain-person">
+        <span class="chain-name">Şevket Çoruh</span>
+        <span class="chain-dates">1973 –</span>
+      </div>
+    </div>
+    <p style="margin-top:20px; font-size:14px; color:#aaa; font-style:italic;">
+      Not: 1968'deki devir — İsmail Dümbüllü, Sadık Şendil'in <em>Kanlı Nigar</em> oyununda Münir Özkul'un performansını izledikten sonra kavuğunu devretti. Kanlı Nigar bir Karagöz metninden uyarlanmıştır. Dümbüllü ayrıca Erkan Yücel'e "kavuk", Müjdat Gezen'e "fes" de devretti.
+    </p>
+  </div>
+
+  <div class="mnemonic-section" style="margin-top:20px;">
+    <h3>Hafıza Tekniği: Zinciri Ezberlemek</h3>
+    <div class="mnemonic-item"><strong>KEL → DÜMBÜLLÜ →</strong> İkisi de gösteri dünyasının "baş"ı. Kel kafa + dümbül = sahnede gürültü.</div>
+    <div class="mnemonic-item"><strong>DÜMBÜLLÜ → ÖZKUL (1968):</strong> Kanlı Nigar oyununda. "Öz"kul = özü olan kul, layık görüldü.</div>
+    <div class="mnemonic-item"><strong>ÖZKUL → ŞENSOY (1989):</strong> İstanbul'u Satıyorum. "Şen" soy = şenlikle sahneye taşıdı.</div>
+    <div class="mnemonic-item"><strong>ŞENSOY → ÖZTEKİN (2016):</strong> Rasim Öztekin = "öz"den "tek" olan.</div>
+    <div class="mnemonic-item"><strong>ÖZTEKİN → ÇORUH (2020):</strong> Çoruh = akan nehir. Gelenek akar.</div>
+  </div>
+</section>
+
+<!-- KAVRAMLAR -->
+<section class="decade" id="kavramlar">
+  <div class="decade-header">
+    <div class="decade-label" style="font-size:36px;">Anahtar Kavramlar</div>
+  </div>
+
+  <div class="concepts">
+    <span class="concept-pill key">Karagöz</span>
+    <span class="concept-pill key">Meddah</span>
+    <span class="concept-pill key">Orta Oyunu</span>
+    <span class="concept-pill key">Köy Seyirlik</span>
+    <span class="concept-pill key">İcat edilmiş gelenek</span>
+    <span class="concept-pill key">Epik Tiyatro</span>
+    <span class="concept-pill key">Verfremdungseffekt</span>
+    <span class="concept-pill key">Yoksul Tiyatro</span>
+    <span class="concept-pill key">In-yer-face</span>
+    <span class="concept-pill">Blackbox / Karakutu Sahne</span>
+    <span class="concept-pill">Dramaturji</span>
+    <span class="concept-pill">Ensemble</span>
+    <span class="concept-pill">Kavuk devretme</span>
+    <span class="concept-pill">Proscenium</span>
+    <span class="concept-pill">Arena Stage</span>
+    <span class="concept-pill">Thrust Stage</span>
+    <span class="concept-pill">Flexible Stage</span>
+  </div>
+
+  <div class="mnemonic-section">
+    <h3>Kavramlar Arası Köprüler</h3>
+    <div class="mnemonic-item"><strong>İCAT EDİLMİŞ GELENEK (Hobsbawm):</strong> Karagöz'ün CHP tarafından yeniden yazılması (1941) + Kavuk devretme geleneğinin belgelenmesi = her ikisi de "geleneği icat etmek".</div>
+    <div class="mnemonic-item"><strong>EPİK TİYATRO → TÜRKİYE HİBRİDİ:</strong> Brecht (Alman) + Karagöz/Orta Oyunu (Osmanlı) = Haldun Taner'in Keşanlı Ali Destanı.</div>
+    <div class="mnemonic-item"><strong>YOKSUL TİYATRO → KÜRT TİYATROSU:</strong> Grotowski'nin minimalizmi, Mezopotamya Kültür Merkezi ve Şermola Performans aracılığıyla Kürtçe tiyatroya uygulandı.</div>
+    <div class="mnemonic-item"><strong>BLACKBOx → SİYASET:</strong> 1990'larda BİLSAK, TAL, Tiyatrokare alternatif arayış = Birim Tiyatro deneyimi. 2020'lerde Zorlu PSM, DasDas = neoliberal ele geçirme.</div>
+  </div>
+
+  <div class="quiz-prompt">Sınav sorusu örneği: "1964 yılında Türk tiyatrosunda dört önemli gelişme yaşandı. Bunların her birini açıklayınız ve birbirleriyle ilişkisini değerlendiriniz."</div>
+  <div class="quiz-prompt">Sınav sorusu örneği: "Kavuk devretme geleneğini 'icat edilmiş gelenek' kavramı çerçevesinde değerlendiriniz. Hobsbawm'ın kuramını Karagöz örneğiyle açıklayınız."</div>
+  <div class="quiz-prompt">Sınav sorusu örneği: "Türkiye'de Brecht etkisinin Batı'dan farklı biçimlendiğini gösteren bir örnek üzerinden tartışınız."</div>
+  <div class="quiz-prompt">Sınav sorusu örneği: "12 Eylül 1980 darbesi Türk tiyatrosunu siyasi, kurumsal ve estetik açıdan nasıl etkiledi?"</div>
+
+</section>
+
+<!-- HIZLI REFERANS TABLOSU -->
+<section class="decade" id="tablo">
+  <div class="decade-header">
+    <div class="decade-label" style="font-size:36px;">Tüm İsimler — Hızlı Referans</div>
+    <div class="decade-context">Sınav öncesi son tekrar için tam liste</div>
+  </div>
+
+  <div style="overflow-x:auto; margin-bottom:30px;">
+    <table class="ref-table">
+      <thead>
+        <tr>
+          <th>İSİM</th>
+          <th>YILLAR</th>
+          <th>MİLLİYET</th>
+          <th>ROLÜ / ÖNEMİ</th>
+          <th>DÖNEM</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="tr-foreign"><td>André Antoine</td><td>1858–1943</td><td>🇫🇷 Fransız</td><td>Darülbedayi-i Osmani'nin ilk kurucu yöneticisi</td><td>1910lar</td></tr>
+        <tr class="tr-turkish"><td>Muhsin Ertuğrul</td><td>1892–1979</td><td>🇹🇷</td><td>Darülbedayi + Devlet Tiyatrosu ilk sanat yönetmeni</td><td>1920–1950ler</td></tr>
+        <tr class="tr-turkish"><td>Afife Jale</td><td>1902–1941</td><td>🇹🇷</td><td>İlk Müslüman kadın sahne oyuncusu (kaçak, 1920)</td><td>1920ler</td></tr>
+        <tr class="tr-turkish"><td>Muhlis Sabahattin Ezgi</td><td>—</td><td>🇹🇷</td><td>Ayşe Opereti bestecisi (1922)</td><td>1920ler</td></tr>
+        <tr class="tr-foreign"><td>Paul Hindemith</td><td>1895–1963</td><td>🇩🇪 Alman</td><td>Ankara Devlet Konservatuarı'nın kurulmasını önerdi</td><td>1930lar</td></tr>
+        <tr class="tr-foreign"><td>Carl Ebert</td><td>1887–1980</td><td>🇩🇪 Alman</td><td>Ankara Devlet Konservatuarı'nın kurucusu</td><td>1930lar</td></tr>
+        <tr class="tr-turkish"><td>Bedia Muvahhit</td><td>1897–1994</td><td>🇹🇷</td><td>1930lar öne çıkan kadın oyuncu</td><td>1930lar</td></tr>
+        <tr class="tr-turkish"><td>Neyyire Neyir</td><td>1902–1943</td><td>🇹🇷</td><td>1930lar öne çıkan kadın oyuncu</td><td>1930lar</td></tr>
+        <tr class="tr-turkish"><td>Cahide Sonku</td><td>1919–1981</td><td>🇹🇷</td><td>İkonik kadın oyuncu, sahne + sinema</td><td>1930lar</td></tr>
+        <tr class="tr-turkish"><td>Nâzım Hikmet</td><td>1902–1963</td><td>🇹🇷</td><td>Kafatası (1932) + Lüküs Hayat (1933) sözleri</td><td>1930lar</td></tr>
+        <tr class="tr-turkish"><td>Cemal Reşit Rey</td><td>—</td><td>🇹🇷</td><td>Lüküs Hayat bestecisi</td><td>1930lar</td></tr>
+        <tr class="tr-turkish"><td>Ekrem Reşid Rey</td><td>—</td><td>🇹🇷</td><td>Lüküs Hayat yazarı (Cemal'in kardeşi)</td><td>1930lar</td></tr>
+        <tr class="tr-turkish"><td>İsmail Hakkı Baltacıoğlu</td><td>1886–1978</td><td>🇹🇷</td><td>"Öz tiyatro" kuramcısı; CHP Karagöz kitabı yazarı</td><td>1940lar</td></tr>
+        <tr class="tr-turkish"><td>Hayali Küçük Ali</td><td>—</td><td>🇹🇷</td><td>CHP Karagöz kitabının en başarılı metin yazarı</td><td>1940lar</td></tr>
+        <tr class="tr-turkish"><td>Rahmi Balaban</td><td>—</td><td>🇹🇷</td><td>CHP Karagöz kitabı eğitimci yazarı</td><td>1940lar</td></tr>
+        <tr class="tr-foreign"><td>Dame Ninette de Valois</td><td>1898–2001</td><td>🇬🇧 İngiliz</td><td>Türk Balesinin kurucusu; 1947'de İstanbul</td><td>1940–70ler</td></tr>
+        <tr class="tr-turkish"><td>Yıldız Kenter</td><td>1928–2019</td><td>🇹🇷</td><td>Kent Oyuncuları (1951) kurucusu</td><td>1950ler</td></tr>
+        <tr class="tr-turkish"><td>Müşfik Kenter</td><td>1932–2012</td><td>🇹🇷</td><td>Kent Oyuncuları (1951) kurucusu</td><td>1950ler</td></tr>
+        <tr class="tr-turkish"><td>Haldun Dormen</td><td>1928–2026</td><td>🇹🇷</td><td>Dormen Tiyatrosu (1957), müzikal+komedi</td><td>1950–80ler</td></tr>
+        <tr class="tr-turkish"><td>Avni Dilligil</td><td>—</td><td>🇹🇷</td><td>Gençlik Tiyatrosu (1953) ilk yıllar yöneticisi</td><td>1950ler</td></tr>
+        <tr class="tr-foreign"><td>Bertolt Brecht</td><td>1898–1956</td><td>🇩🇪 Alman</td><td>Epik Tiyatro, Verfremdungseffekt kuramcısı</td><td>1960lar etkisi</td></tr>
+        <tr class="tr-foreign"><td>Mei Lanfang</td><td>1894–1961</td><td>🇨🇳 Çinli</td><td>Pekin Operası ustası; 1935 Moskova'da Brecht ile buluşma</td><td>1960lar etkisi</td></tr>
+        <tr class="tr-foreign"><td>Cüneyt Gökçer</td><td>—</td><td>🇹🇷</td><td>Kiss Me Kate (1963) müzikalinde öncülük</td><td>1960lar</td></tr>
+        <tr class="tr-foreign"><td>Todd Bolender</td><td>—</td><td>🇺🇸 Amerikalı</td><td>Kiss Me Kate (1963) müzikalinde öncülük</td><td>1960lar</td></tr>
+        <tr class="tr-turkish"><td>Haldun Taner</td><td>1915–1986</td><td>🇹🇷</td><td>Keşanlı Ali Destanı (1964); Epik+geleneksel hibrid</td><td>1960lar</td></tr>
+        <tr class="tr-turkish"><td>Gülriz Sururi</td><td>1929–2018</td><td>🇹🇷</td><td>Sururi-Cezzar Tiyatrosu (1962), Hair (1971)</td><td>1960–70ler</td></tr>
+        <tr class="tr-turkish"><td>Engin Cezzar</td><td>1935–2017</td><td>🇹🇷</td><td>Sururi-Cezzar Tiyatrosu (1962), Baldwin yönetimi</td><td>1960–70ler</td></tr>
+        <tr class="tr-turkish"><td>Genco Erkal</td><td>1938–?</td><td>🇹🇷</td><td>Dostlar Tiyatrosu (1969) kurucusu</td><td>1960lar →</td></tr>
+        <tr class="tr-turkish"><td>Lale Oraloğlu</td><td>—</td><td>🇹🇷</td><td>Lysistrata yasağı (1967), 17 gün açlık grevi</td><td>1960lar</td></tr>
+        <tr class="tr-turkish"><td>Beklan Algan</td><td>—</td><td>🇹🇷</td><td>"Brecht Olayı" (1964) yönetmeni; BİLSAK (1990lar)</td><td>1960–90lar</td></tr>
+        <tr class="tr-turkish"><td>Erdal Öz</td><td>—</td><td>🇹🇷</td><td>Godot'yu Beklerken Türkçe çevirisi (1963)</td><td>1960lar</td></tr>
+        <tr class="tr-turkish"><td>Can Yücel</td><td>—</td><td>🇹🇷</td><td>Kel Şarkıcı (Ionesco) Türkçe çevirisi (1962)</td><td>1960lar</td></tr>
+        <tr class="tr-turkish"><td>Ferit Tüzün</td><td>—</td><td>🇹🇷</td><td>Çeşmebaşı Balesi bestecisi (1965)</td><td>1960lar</td></tr>
+        <tr class="tr-turkish"><td>Zeki Müren</td><td>—</td><td>🇹🇷</td><td>Çay ve Sempati (1965) başrolü — ilk LBGTİQ oyun</td><td>1960lar</td></tr>
+        <tr class="tr-turkish"><td>Vasıf Öngören</td><td>1938–1984</td><td>🇹🇷</td><td>Zengin Mutfağı (1977); muhtıra kurbanı; sürgünde vefat</td><td>1970–80ler</td></tr>
+        <tr class="tr-turkish"><td>Erkan Yücel</td><td>—</td><td>🇹🇷</td><td>Dümbüllü'den kavuk devraldı; Devrimci Ankara ST</td><td>1970ler</td></tr>
+        <tr class="tr-turkish"><td>Işık Yenersu</td><td>d.1942</td><td>🇹🇷</td><td>1983 TCK 159 davası — Nâzım şiiri okumak</td><td>1980ler</td></tr>
+        <tr class="tr-turkish"><td>Turan Oflazoğlu</td><td>d.1932</td><td>🇹🇷</td><td>Osmanlı/Türk-İslam Sentezi oyunları; DT repertuvarı</td><td>1980–90lar</td></tr>
+        <tr class="tr-turkish"><td>Ülker Köksal</td><td>—</td><td>🇹🇷</td><td>Barış Gezegeni (1979/1982) yasaklanan çocuk oyunu</td><td>1980ler</td></tr>
+        <tr class="tr-turkish"><td>Yücel Erten</td><td>—</td><td>🇹🇷</td><td>Hırçın Kız uyarlaması (1985–86); sansür etrafından dolaşma</td><td>1980ler</td></tr>
+        <tr class="tr-turkish"><td>Ferhan Şensoy</td><td>1951–2021</td><td>🇹🇷</td><td>Ortaoyuncular; İstanbul'u Satıyorum; kavuk 1989</td><td>1980–2000ler</td></tr>
+        <tr class="tr-turkish"><td>Münir Özkul</td><td>1925–2018</td><td>🇹🇷</td><td>Kavuğu Şensoy'a devretti (1989)</td><td>1970–80ler</td></tr>
+        <tr class="tr-foreign"><td>Jerzy Grotowski</td><td>—</td><td>🇵🇱 Polonyalı</td><td>Yoksul Tiyatro; 1991'de Mimesis dergisiyle tanıtıldı</td><td>1990lar etkisi</td></tr>
+        <tr class="tr-turkish"><td>Aziz Nesin</td><td>—</td><td>🇹🇷</td><td>Birim Tiyatro sahnesi onun adını aldı; Madımak kurbanı</td><td>1990lar</td></tr>
+        <tr class="tr-turkish"><td>Gülten Kışanak</td><td>—</td><td>🇹🇷</td><td>Diyarbakır BB Başkanı; tutuklanınca Amed ST kapandı</td><td>2010lar</td></tr>
+        <tr class="tr-turkish"><td>Meltem Arıkan</td><td>—</td><td>🇹🇷</td><td>Mi Minör (2012) yazarı; Gezi sonrası sürgün</td><td>2010lar</td></tr>
+        <tr class="tr-turkish"><td>Mehmet Ali Alabora</td><td>—</td><td>🇹🇷</td><td>Mi Minör yapımcı-oyuncusu; Gezi sonrası sürgün</td><td>2010lar</td></tr>
+        <tr class="tr-turkish"><td>Pınar Öğün</td><td>—</td><td>🇹🇷</td><td>Mi Minör yapımcı-oyuncusu; Gezi sonrası sürgün</td><td>2010lar</td></tr>
+        <tr class="tr-turkish"><td>Berfîn Zenderlioğlu</td><td>—</td><td>Kürt/🇹🇷</td><td>Şermola Performans; Disco No 5 yönetmeni (2011)</td><td>2010lar</td></tr>
+        <tr class="tr-turkish"><td>Mîrza Metîn</td><td>—</td><td>Kürt/🇹🇷</td><td>Disco No 5 yazarı ve oyuncusu</td><td>2010lar</td></tr>
+        <tr class="tr-turkish"><td>İskender Pala</td><td>—</td><td>🇹🇷</td><td>Muhafazakâr Sanat Manifestosu (2012); Edusa Operası librettosu (2026)</td><td>2010–20ler</td></tr>
+        <tr class="tr-turkish"><td>Güldiyar Tanrıdağlı</td><td>—</td><td>🇹🇷</td><td>Edusa Operası bestecisi (Mart 2026)</td><td>2020ler</td></tr>
+        <tr class="tr-turkish"><td>Rasim Öztekin</td><td>1959–2021</td><td>🇹🇷</td><td>Kavuğu Şensoy'dan devraldı (2016)</td><td>2010ler</td></tr>
+        <tr class="tr-turkish"><td>Şevket Çoruh</td><td>1973–</td><td>🇹🇷</td><td>Kavuğu Öztekin'den devraldı (2020)</td><td>2020ler</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- FLASHCARD QUIZ -->
+<section class="decade" id="quiz">
+  <div class="decade-header">
+    <div class="decade-label" style="font-size:36px;">⚡ Flashcard Quiz</div>
+    <div class="decade-context">Sınava hazırlık — Kartı çevir, kendini test et</div>
+  </div>
+
+  <div class="quiz-controls">
+    <button class="quiz-btn" id="prevCard">← Önceki</button>
+    <span class="quiz-counter" id="cardCounter">1 / 30</span>
+    <button class="quiz-btn" id="nextCard">Sonraki →</button>
+    <button class="quiz-btn quiz-btn-flip" id="flipCard">Kartı Çevir 🔄</button>
+  </div>
+
+  <div class="flashcard-wrap">
+    <div class="flashcard" id="flashcard">
+      <div class="flashcard-inner" id="flashcardInner">
+        <div class="flashcard-front" id="cardFront"></div>
+        <div class="flashcard-back" id="cardBack"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="quiz-progress-wrap">
+    <div class="quiz-progress-bar" id="quizProgressBar"></div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  Deniz Başar · 18 & 20 Mayıs 2026 · Türkiye'de Siyaset ve Gösteri Sanatları Tarihinin Kesişimi
+  <br><br>Bu dosya hafıza teknikleri ve anahtar kavramlarla desteklenmiş ders notlarıdır.
+</footer>
+
+<!-- SCROLL PROGRESS BAR -->
+<div id="scrollBar"></div>
+
+<style>
+/* SCROLL PROGRESS */
+#scrollBar {
+  position: fixed;
+  top: 0; left: 0;
+  height: 3px;
+  width: 0%;
+  background: var(--red);
+  z-index: 9999;
+  transition: width 0.1s;
+}
+
+/* REFERENCE TABLE */
+.ref-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  font-family: 'Crimson Pro', Georgia, serif;
+}
+.ref-table th {
+  background: var(--ink);
+  color: var(--gold);
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 10px 14px;
+  text-align: left;
+  white-space: nowrap;
+}
+.ref-table td {
+  padding: 9px 14px;
+  border-bottom: 1px solid var(--aged);
+  vertical-align: top;
+}
+.ref-table tr:hover td { background: rgba(184,134,11,0.06); }
+.tr-foreign td:first-child { font-weight: bold; color: var(--accent-cool); }
+.tr-turkish td:first-child { font-weight: bold; color: var(--red); }
+
+/* FLASHCARD QUIZ */
+.quiz-controls {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+.quiz-btn {
+  background: var(--ink);
+  color: var(--paper);
+  border: none;
+  padding: 10px 20px;
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  border-radius: 3px;
+  transition: background 0.15s;
+}
+.quiz-btn:hover { background: var(--red); }
+.quiz-btn-flip { background: var(--teal); }
+.quiz-btn-flip:hover { background: #0e5050; }
+.quiz-counter {
+  font-family: 'DM Mono', monospace;
+  font-size: 13px;
+  color: var(--muted);
+}
+.flashcard-wrap {
+  perspective: 1200px;
+  margin-bottom: 20px;
+}
+.flashcard {
+  width: 100%;
+  max-width: 700px;
+  height: 220px;
+  cursor: pointer;
+  margin: 0 auto;
+}
+.flashcard-inner {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.55s cubic-bezier(.4,0,.2,1);
+  border-radius: 8px;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.10);
+}
+.flashcard-inner.flipped { transform: rotateY(180deg); }
+.flashcard-front, .flashcard-back {
+  position: absolute;
+  inset: 0;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 30px 40px;
+  text-align: center;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.flashcard-front {
+  background: var(--ink);
+  color: var(--paper);
+}
+.flashcard-front .card-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 14px;
+}
+.flashcard-front .card-q {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  line-height: 1.4;
+}
+.flashcard-back {
+  background: var(--teal);
+  color: white;
+  transform: rotateY(180deg);
+}
+.flashcard-back .card-a {
+  font-size: 17px;
+  line-height: 1.6;
+}
+.flashcard-back .card-memory {
+  margin-top: 14px;
+  font-size: 13px;
+  font-style: italic;
+  color: #a0e8e8;
+  background: rgba(0,0,0,0.15);
+  border-radius: 4px;
+  padding: 8px 14px;
+}
+.quiz-progress-wrap {
+  height: 5px;
+  background: var(--aged);
+  border-radius: 3px;
+  margin-bottom: 30px;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.quiz-progress-bar {
+  height: 100%;
+  background: var(--red);
+  border-radius: 3px;
+  transition: width 0.3s;
+}
+
+/* PRINT */
+@media print {
+  #scrollBar, nav, .quiz-controls, .flashcard-wrap, .quiz-progress-wrap { display: none !important; }
+  header { background: white !important; color: black !important; }
+  .person-card, .event-card { break-inside: avoid; }
+  .kavuk-chain { background: #eee !important; color: black !important; }
+  .mnemonic-section { background: #ddd !important; color: black !important; }
+  body { font-size: 13px; }
+}
+</style>
+
+<script>
+// SCROLL PROGRESS BAR
+window.addEventListener('scroll', () => {
+  const doc = document.documentElement;
+  const scrolled = doc.scrollTop / (doc.scrollHeight - doc.clientHeight) * 100;
+  document.getElementById('scrollBar').style.width = scrolled + '%';
+});
+
+// FLASHCARDS DATA
+const cards = [
+  { q: "André Antoine kimdir?", a: "Fransız tiyatrocu (1858–1943). Darülbedayi-i Osmani'nin ilk kurucu yöneticisi (1914).", mem: "ANTİ+ONE → Bir anti-kişi geldi kurdu gitti. Naturalizm'in öncüsü." },
+  { q: "Darülbedayi-i Osmani ne zaman kuruldu? Bugünkü adı nedir?", a: "1914'te kuruldu, 1916'da profesyonel topluluğa dönüştü. Bugünkü adı: İBB Şehir Tiyatroları.", mem: "1914 = Birinci Dünya Savaşı. Savaş başlarken tiyatro da başladı." },
+  { q: "Afife Jale neden önemlidir?", a: "1920'de Müslüman kadınların sahneye çıkmasının yasak olduğu dönemde Darülbedayi'de kaçak olarak sahneye çıktı. İlk Müslüman kadın oyuncu.", mem: "AFİFE = iffetli — ama yasağı çiğneyerek sahneye çıktı. Trajik ironi." },
+  { q: "Muhsin Ertuğrul hangi kurumların sanat yönetmenliğini yaptı?", a: "Darülbedayi (1927–1949), Tatbikat Sahnesi (1947), Devlet Tiyatrosu (1949 ilk yönetmen).", mem: "Her üç büyük devlet kurumunu da yönetti. Türk tiyatrosunun 'babası'." },
+  { q: "Ankara Devlet Konservatuarı kim tarafından, ne zaman, kimin önerisiyle kuruldu?", a: "1936'da kuruldu. Paul Hindemith önerdi, Carl Ebert kurdu. Max Reinhardt ekolü temel alındı.", mem: "Üç Alman: Hindemith + Ebert + Reinhardt ekolü → Ankara'yı Weimar yaptılar." },
+  { q: "Kafatası (1932) oyunu neden yasaklandı?", a: "Nâzım Hikmet'in yazdığı, ABD tıp kapitalizmini eleştiren oyun. 3. gösterimden sonra 'baytarlık mesleğini küçük düşürdüğü' gerekçesiyle yasaklandı.", mem: "En absürd gerekçe: veterinerlik! Aslında solculuk yüzünden yasak." },
+  { q: "Lüküs Hayat (1933) kimler tarafından yapıldı?", a: "Besteci: Cemal Reşit Rey. Yazar: Ekrem Reşid Rey (kardeşler). Şarkı sözleri: Nâzım Hikmet.", mem: "İki REY kardeş + bir NAZIM = Türk müzikalinin ilk klasiği." },
+  { q: "Dame Ninette de Valois Türkiye'de ne yaptı?", a: "Royal Ballet'in kurucusu. 1947'de İstanbul'a geldi. 1948 Yeşilköy'de bale okulu, 1950'de Ankara'ya taşındı. 1970'ler ortasına kadar Türk Balesi üzerinde etkisi sürdü.", mem: "DE VALOIS = Türk balesinin anası. 1898–2001 = iki yüzyıl aştı." },
+  { q: "Devlet Tiyatrosu'nun kuruluş zinciri nedir?", a: "Ankara Devlet Konservatuarı (1936) → Tatbikat Sahnesi (1941) → TBMM 5441 sayılı yasa ile Devlet Tiyatrosu (10 Haziran 1949).", mem: "5441 sayısı: Beş-dört-dört-bir. 10 Haziran 1949." },
+  { q: "Bertolt Brecht'in 'Verfremdungseffekt' kavramı ne anlama gelir?", a: "Yabancılaştırma etkisi. Marx'ın Entfremdung (işçinin emeğine yabancılaşması) kavramından ilham alarak tiyatroda seyircinin duygusal özdeşleşmesini kırmayı amaçlar.", mem: "Verfremdung = yabancı yapma. Brecht → seyirci ağlamasın, düşünsün." },
+  { q: "Mei Lanfang kimdir ve Brecht ile ilişkisi nedir?", a: "Çinli Pekin Operası ustası (1894–1961). 1935'te Moskova'da Brecht ile tarihi buluşma. Pekin Operası'nın yabancılaştırıcı teknikleri Brecht'e ilham verdi.", mem: "MEİ LANFANG → 1935 Moskova = doğu + batı buluşması." },
+  { q: "1964 yılındaki dört önemli tiyatro olayı nelerdir?", a: "1) 'Brecht Olayı', 2) Keşanlı Ali Destanı prömiyeri (31 Mart), 3) Ankara Üni. DTCF Tiyatro Bölümü'nün kuruluşu, 4) Çeşmebaşı Balesi.", mem: "1964 = Türk tiyatrosunun '4'lü zaferi. Brecht+Keşanlı+Bölüm+Bale." },
+  { q: "Haldun Taner'in Keşanlı Ali Destanı nasıl bir sentezdir?", a: "Epik Tiyatro (Brecht) + Osmanlı komedi geleneği (Karagöz, Orta Oyunu, meddah). Türkiye'ye özgü yerel hibrid model. Kabare tiyatrosu.", mem: "KEŞANLI ALİ = gecekondu destan kahramanı. Brecht'i Karagöz ile evlendirdi." },
+  { q: "Lysistrata yasağı (1967) nasıl gerçekleşti?", a: "Oraloğlu Tiyatrosu Aristofanes'i 'Kadınlar I-Ih Derse' adıyla sahneledi. Dönemin valisi 'toplum ahlakına zararlı' buldu ve yasakladı. Lale Oraloğlu 17 günlük açlık grevi yaptı.", mem: "LALE ORALG = 17 gün açlık. Vali yasakladı, kadın direnişle yanıt verdi." },
+  { q: "Türkiye'deki ilk LBGTİQ içerikli tiyatro eseri nedir?", a: "Çay ve Sempati (1965) — Zeki Müren başrolde. Türkiye'de eşcinsellik içerikli kayda geçen ilk çağdaş oyun.", mem: "ZEKİ MÜREN = hem müzik hem sahne tabuyu kırdı. Çay ve Sempati = şefkatli başlangıç." },
+  { q: "Absürd Tiyatro Türkiye'ye nasıl geldi?", a: "Godot'yu Beklerken (Beckett): Erdal Öz çevirisi (1963), Ankara Sanat Tiyatrosu'nun ilk oyunu. Kel Şarkıcı (Ionesco): Can Yücel çevirisi (1962), Sahne Z topluluğu (1963).", mem: "ERDAL ÖZ = Beckett'i bekledi. CAN YÜCEL = Ionesco'yu giydirdi." },
+  { q: "Vasıf Öngören kimdir? Neden önemlidir?", a: "Oyun yazarı (1938–1984). 12 Mart Muhtırası sonrası tiyatro topluluğu gizli örgüt sayılarak 6 yıl 8 ay hüküm giydi. 2 yıl cezaevinde kaldı. Zengin Mutfağı (1977). 1980'de sürgün, 1984'te yurtdışında öldü.", mem: "ÖNGÖREN = önünü gören — ama onu göremedi devlet. Zengin Mutfağı → yoksulun sesi." },
+  { q: "İcat Edilmiş Gelenek (Hobsbawm) kavramını Karagöz örneğiyle açıkla.", a: "CHP 1941'de Karagöz'ü çok kültürlü/erotik içeriğinden arındırıp yeniden yazdı. Kitap: 'Karagöz: İki Mukaddeme ve Yedi Senaryoyu Havidir' — Baltacıoğlu, Balaban, Hayali Küçük Ali.", mem: "Gelenek var gibi görünür ama yeniden icat edilmiştir. CHP = Karagöz'ün yeni yazarı." },
+  { q: "Kavuk devretme zincirini sırala.", a: "Kel Hasan Efendi → İsmail Dümbüllü → Münir Özkul (1968) → Ferhan Şensoy (1989) → Rasim Öztekin (2016) → Şevket Çoruh (2020)", mem: "KEL→DÜMBÜLLÜ→ÖZKUL→ŞENSOY→ÖZTEKİN→ÇORUH. 1968-1989-2016-2020." },
+  { q: "12 Eylül 1980 darbesi sonrası tiyatroda ne değişti?", a: "Sansür ve oto-sansür. Hükümete yakın isimler kamu tiyatrolarını doldurdu. Tiyatro Sanatçıları Derneği kapatıldı. Bazı topluluklar hafif komediye yöneldi.", mem: "Darbe = tiyatronun sessizleştirilmesi. Komedi güvenliydi, siyasi oyun değil." },
+  { q: "Barış Gezegeni (1979/1982) neden önemlidir?", a: "Ülker Köksal'ın antimilitarist çocuk oyunu. Kültür Bakanlığı 1979'da baskı yaptı. 1982'de DT'de sahnelenirken darbe yönetimi tarafından yasaklandı.", mem: "ÇOCUK OYUNU bile yasaklandı — darbenin sansür sınırı yoktu." },
+  { q: "Türkiye'de Kürt tiyatrosunun kurumsallaşması nasıl oldu?", a: "1991'de Kürtçe yasağı kaldırıldı → Mezopotamya Kültür Merkezi kuruldu. Grotowski'nin Yoksul Tiyatro tekniği Kürt tiyatrocular tarafından yoğun kullanıldı. Amed Şehir Tiyatrosu (Diyarbakır) 2000'lere uzanan örnek.", mem: "1991 = hem Kürtçe serbest hem Grotowski Mimesis'te. İki kapı aynı anda açıldı." },
+  { q: "Madımak Olayı (1993) nedir?", a: "Sivas'ta Pir Sultan Abdal Şenlikleri'nde İslamcılar Madımak Oteli'ni ateşe verdi. 33 sanatçı ve 2 otel çalışanı hayatını kaybetti.", mem: "33 sanatçı = 33 mum gibi söndürüldü. Unutulmaz katliam." },
+  { q: "Mi Minör oyunu neden önemlidir?", a: "Meltem Arıkan'ın yazdığı müzikal iktidar oyunu (2012). Arap Baharı ve Occupy'dan ilham aldı. Gezi (2013) sonrası Arıkan, Mehmet Ali Alabora ve Pınar Öğün 'Gezi'nin provasını yapmak'la suçlanarak ülkeyi terk etti.", mem: "Mİ MİNÖR = küçük ama güçlü. İktidar bunu prova sandı." },
+  { q: "Disco No 5 oyunu ne hakkındadır, kim yazdı ve kim yönetti?", a: "Mîrza Metîn yazdı ve oynadı. Berfîn Zenderlioğlu yönetti. Şermola Performans (2011). 1980 darbesi sonrası Diyarbakır hapishanesindeki insan hakları ihlallerini soyut dille anlatır.", mem: "DISCO NO 5 = dans değil, hapis numarası. Soyut dil, ağır içerik." },
+  { q: "2016 darbe girişimi sonrası Türk tiyatrosuna ne oldu?", a: "İST. Şehir Tiyatrosu'ndan 20+ kişi ihraç. DT'ye 'yerli ve milli' sezonu ısmarlandı. Amed Şehir Tiyatrosu kapatıldı. DTCF Tiyatro Bölümü'nden 7 akademisyen KHK ile ihraç edildi.", mem: "2016 = toplu ihraç dalgası. Amed kapandı, DTCF boşaldı." },
+  { q: "İstanbul'un tiyatro merkezi neden Beyoğlu'ndan Kadıköy'e taşındı?", a: "2010'larda siyasi baskılar sonucu bağımsız tiyatroların büyük bölümü Beyoğlu'nda kapandı. 2010'ların sonunda Kadıköy yeni merkez oldu.", mem: "BEYOĞLU → KADIKÖY = Avrupa yakası → Anadolu yakası. Sanat yakanı değiştirdi." },
+  { q: "2010'lardaki 'yok etmek'ten 2020'lerdeki 'yönetme'ye geçiş ne anlama gelir?", a: "AKP kültür politikasının değişimi: önce kapatma/sansür (2013 Gezi, 2016 ihraçlar), sonra ele geçirme (DT/DOB yönetimini siyasi atamalarla şekillendirme, AKM açılışı, Sinan Operası).", mem: "YOK ETMEK → YÖNETMEK. Artık düşman değil, araç." },
+  { q: "Zorlu PSM ve DasDas neyi temsil ediyor?", a: "Alışveriş merkezlerindeki blackbox sahneler. AKP'nin neoliberal rejimi altında ortaya çıkan yeni ticari tiyatro modeli. Hem müzikallere hem deneysel işlere ev sahipliği.", mem: "MARKET + BLACKBOX = kapitalizm ile sanatın garip birlikteliği." },
+  { q: "Edusa Operası (2026) neden dikkat çekicidir?", a: "Libretto: İskender Pala. Besteci: Güldiyar Tanrıdağlı (kadın besteci). AKP kültür politikasının 2020'lerdeki devamlılığını yansıtıyor.", mem: "PALA + TANRIDAĞI = kılıç + dağ. Güldiyar = kadın besteci öne çıkarma politikası." }
+];
+
+let currentCard = 0;
+let isFlipped = false;
+
+function renderCard() {
+  const card = cards[currentCard];
+  document.getElementById('cardFront').innerHTML = `<div class="card-label">SORU ${currentCard + 1} / ${cards.length}</div><div class="card-q">${card.q}</div>`;
+  document.getElementById('cardBack').innerHTML = `<div class="card-a">${card.a}</div><div class="card-memory">🧠 ${card.mem}</div>`;
+  document.getElementById('cardCounter').textContent = `${currentCard + 1} / ${cards.length}`;
+  document.getElementById('quizProgressBar').style.width = ((currentCard + 1) / cards.length * 100) + '%';
+  // reset flip
+  isFlipped = false;
+  document.getElementById('flashcardInner').classList.remove('flipped');
+}
+
+document.getElementById('flipCard').addEventListener('click', () => {
+  isFlipped = !isFlipped;
+  document.getElementById('flashcardInner').classList.toggle('flipped', isFlipped);
+});
+
+document.getElementById('flashcard').addEventListener('click', () => {
+  isFlipped = !isFlipped;
+  document.getElementById('flashcardInner').classList.toggle('flipped', isFlipped);
+});
+
+document.getElementById('prevCard').addEventListener('click', () => {
+  currentCard = (currentCard - 1 + cards.length) % cards.length;
+  renderCard();
+});
+
+document.getElementById('nextCard').addEventListener('click', () => {
+  currentCard = (currentCard + 1) % cards.length;
+  renderCard();
+});
+
+// keyboard nav
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight') document.getElementById('nextCard').click();
+  if (e.key === 'ArrowLeft') document.getElementById('prevCard').click();
+  if (e.key === ' ') { e.preventDefault(); document.getElementById('flipCard').click(); }
+});
+
+renderCard();
+</script>
+
+</body>
+</html>
